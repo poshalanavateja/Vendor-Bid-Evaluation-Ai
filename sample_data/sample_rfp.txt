@@ -1,0 +1,18 @@
+Sample Request for Proposal (RFP)
+Project: Government IT Modernization Services
+
+1. Introduction
+We are seeking a vendor to upgrade our legacy IT infrastructure to a modern cloud-based system.
+
+2. Mandatory Requirements
+REQ-001: The vendor must have ISO 9001:2015 certification.
+REQ-002: A performance bond of $2.5M is required within 30 days of contract signing.
+REQ-003: The vendor must have a minimum of 5 years of experience in government IT projects.
+REQ-004: SOC 2 Type II compliance is strictly required.
+
+3. Preferred Requirements
+REQ-005: Agile methodology with 2-week sprints is preferred.
+REQ-006: Providing a 24/7 SLA support system with a 2-hour response time is preferred.
+
+4. Timeline
+Delivery must be completed within 90 days.
