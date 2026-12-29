@@ -68,6 +68,7 @@ const steps = [
 ];
 
 export function RfpUploadPage({ initialId, projectId, onComplete, onReset }) {
+    const portfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === 'true';
     const navigate = useNavigate();
     const [id, setId] = useState(initialId);
     const [government, setGovernment] = useState([]);
@@ -218,7 +219,8 @@ export function RfpUploadPage({ initialId, projectId, onComplete, onReset }) {
                         ))}
                     </ol>
                 </section>
-                <div className="bid-documents">
+                {portfolioDemo && <p className="portfolio-demo-note">Portfolio preview with fictional sample data. Open the saved review to explore rankings, evidence and the report.</p>}
+                <div className="bid-documents" hidden={portfolioDemo}>
                     <DocumentPicker id="government-document" title="Government requirements" hint="Single file"
                         files={government} disabled={busy || rulesReady} onChange={setGovernment} onError={setError}
                         summary={rulesReady ? `${session.clauses?.length || 0} requirements extracted` : ''} />
@@ -227,7 +229,7 @@ export function RfpUploadPage({ initialId, projectId, onComplete, onReset }) {
                         summary={hasResults && !bids.length ? `${scoreCount} bids scored` : ''} />
                 </div>
                 {error && <p className="bid-error" role="alert">{error}</p>}
-                <div className="bid-actions">
+                {portfolioDemo ? <div className="bid-actions"><p>Sample RFP · 3 vendors · 10 requirements</p><Link className="primary" to="/rfp/demo_portfolio/scores">Explore sample results <ArrowRight size={16} /></Link></div> : <div className="bid-actions">
                     <p role="status">{status ? <><Loader2 className="spin" size={15} />{status}</> : 'PDF or TXT files'}</p>
                     <div>
                         {!id && !busy && !government.length && !bids.length &&
@@ -237,7 +239,7 @@ export function RfpUploadPage({ initialId, projectId, onComplete, onReset }) {
                             <button className="primary" disabled={busy || !bids.length || (!government.length && !rulesReady)}
                                 type="button" onClick={compare}>Compare bids <ArrowRight size={16} /></button>}
                     </div>
-                </div>
+                </div>}
             </div>
         </>
     );

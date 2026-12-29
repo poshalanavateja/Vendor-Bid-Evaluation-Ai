@@ -1,5 +1,13 @@
 # Vendor Bid Evaluation AI
 
+## Portfolio demo
+
+The GitHub Pages site is a free, static portfolio preview. It contains fictional
+sample requirements, three fictional vendor bids, their clause assessments, and
+a sample report. It does not upload or evaluate new documents. The local app
+continues to run the full Python API and Ollama workflow. The workflow in
+`.github/workflows/pages.yml` builds the static preview on pushes to `main`.
+
 An intelligent multi-agent AI system designed to evaluate vendor proposals (RFP responses) automatically. This project leverages the power of LangGraph and Gemini 2.0 Flash to provide a structured, intelligent, and real-time clause-by-clause evaluation of complex vendor bids.
 
 ## Project Overview

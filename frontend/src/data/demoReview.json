@@ -1,0 +1,464 @@
+{
+  "rfp_id": "demo_portfolio",
+  "project_id": "portfolio_sample",
+  "status": "demo_complete",
+  "rfp_complete": true,
+  "processing_complete": true,
+  "clauses": [
+    {
+      "clause_id": "REQ-001",
+      "text": "Vendor must have ISO 9001:2015 certification",
+      "category": "Technical",
+      "severity": "MANDATORY",
+      "original_reference": "Section 3.1"
+    },
+    {
+      "clause_id": "REQ-002",
+      "text": "Performance bond of $2.5M required within 30 days",
+      "category": "Financial",
+      "severity": "MANDATORY",
+      "original_reference": "Section 4.2"
+    },
+    {
+      "clause_id": "REQ-003",
+      "text": "Minimum 5 years experience in government IT projects",
+      "category": "Experience",
+      "severity": "MANDATORY",
+      "original_reference": "Section 2.1"
+    },
+    {
+      "clause_id": "REQ-004",
+      "text": "SOC 2 Type II compliance required",
+      "category": "Security",
+      "severity": "MANDATORY",
+      "original_reference": "Section 5.3"
+    },
+    {
+      "clause_id": "REQ-005",
+      "text": "24/7 support SLA with 2-hour response time",
+      "category": "Support",
+      "severity": "MANDATORY",
+      "original_reference": "Section 6.1"
+    },
+    {
+      "clause_id": "REQ-006",
+      "text": "Data residency within country borders",
+      "category": "Security",
+      "severity": "MANDATORY",
+      "original_reference": "Section 5.4"
+    },
+    {
+      "clause_id": "REQ-007",
+      "text": "Quarterly progress reports required",
+      "category": "Reporting",
+      "severity": "PREFERRED",
+      "original_reference": "Section 7.2"
+    },
+    {
+      "clause_id": "REQ-008",
+      "text": "Delivery within 90 calendar days",
+      "category": "Timeline",
+      "severity": "MANDATORY",
+      "original_reference": "Section 8.1"
+    },
+    {
+      "clause_id": "REQ-009",
+      "text": "Staff must have security clearance",
+      "category": "Security",
+      "severity": "MANDATORY",
+      "original_reference": "Section 5.5"
+    },
+    {
+      "clause_id": "REQ-010",
+      "text": "Agile methodology with 2-week sprints",
+      "category": "Methodology",
+      "severity": "PREFERRED",
+      "original_reference": "Section 9.1"
+    }
+  ],
+  "evaluations": [
+    {
+      "vendor_id": "vendor_1",
+      "clause_id": "REQ-001",
+      "status": "COMPLIANT",
+      "confidence": 0.95,
+      "evidence": "ISO 9001:2015 certificate valid until 2026",
+      "reasoning": "Certificate verified"
+    },
+    {
+      "vendor_id": "vendor_1",
+      "clause_id": "REQ-002",
+      "status": "COMPLIANT",
+      "confidence": 0.92,
+      "evidence": "Bank guarantee letter for $3M submitted",
+      "reasoning": "Exceeds requirement"
+    },
+    {
+      "vendor_id": "vendor_1",
+      "clause_id": "REQ-003",
+      "status": "COMPLIANT",
+      "confidence": 0.98,
+      "evidence": "12 years experience, 15 government projects",
+      "reasoning": "Exceeds 5 year minimum"
+    },
+    {
+      "vendor_id": "vendor_1",
+      "clause_id": "REQ-004",
+      "status": "COMPLIANT",
+      "confidence": 0.94,
+      "evidence": "SOC 2 Type II audit report dated 2024",
+      "reasoning": "Current certification"
+    },
+    {
+      "vendor_id": "vendor_1",
+      "clause_id": "REQ-005",
+      "status": "COMPLIANT",
+      "confidence": 0.91,
+      "evidence": "24/7 NOC with 1-hour SLA commitment",
+      "reasoning": "Exceeds 2-hour requirement"
+    },
+    {
+      "vendor_id": "vendor_1",
+      "clause_id": "REQ-006",
+      "status": "COMPLIANT",
+      "confidence": 0.96,
+      "evidence": "Local data centers in 3 cities",
+      "reasoning": "Full compliance"
+    },
+    {
+      "vendor_id": "vendor_1",
+      "clause_id": "REQ-007",
+      "status": "COMPLIANT",
+      "confidence": 0.88,
+      "evidence": "Monthly reports proposed",
+      "reasoning": "Exceeds quarterly"
+    },
+    {
+      "vendor_id": "vendor_1",
+      "clause_id": "REQ-008",
+      "status": "COMPLIANT",
+      "confidence": 0.93,
+      "evidence": "75-day delivery timeline proposed",
+      "reasoning": "Within requirement"
+    },
+    {
+      "vendor_id": "vendor_1",
+      "clause_id": "REQ-009",
+      "status": "COMPLIANT",
+      "confidence": 0.97,
+      "evidence": "All staff cleared, documentation provided",
+      "reasoning": "Full compliance"
+    },
+    {
+      "vendor_id": "vendor_1",
+      "clause_id": "REQ-010",
+      "status": "COMPLIANT",
+      "confidence": 0.89,
+      "evidence": "Agile team with 2-week sprints",
+      "reasoning": "Matches requirement"
+    },
+    {
+      "vendor_id": "vendor_2",
+      "clause_id": "REQ-001",
+      "status": "COMPLIANT",
+      "confidence": 0.94,
+      "evidence": "ISO 9001:2015 certified",
+      "reasoning": "Valid certificate"
+    },
+    {
+      "vendor_id": "vendor_2",
+      "clause_id": "REQ-002",
+      "status": "PARTIAL",
+      "confidence": 0.65,
+      "evidence": "$2M bond proposed",
+      "reasoning": "$500K shortfall"
+    },
+    {
+      "vendor_id": "vendor_2",
+      "clause_id": "REQ-003",
+      "status": "COMPLIANT",
+      "confidence": 0.91,
+      "evidence": "8 years experience",
+      "reasoning": "Meets requirement"
+    },
+    {
+      "vendor_id": "vendor_2",
+      "clause_id": "REQ-004",
+      "status": "COMPLIANT",
+      "confidence": 0.93,
+      "evidence": "SOC 2 Type II certified",
+      "reasoning": "Valid audit"
+    },
+    {
+      "vendor_id": "vendor_2",
+      "clause_id": "REQ-005",
+      "status": "COMPLIANT",
+      "confidence": 0.87,
+      "evidence": "24/7 support offered",
+      "reasoning": "Meets SLA"
+    },
+    {
+      "vendor_id": "vendor_2",
+      "clause_id": "REQ-006",
+      "status": "NON_COMPLIANT",
+      "confidence": 0.85,
+      "evidence": "Cloud hosted in multiple regions",
+      "reasoning": "Data may leave country"
+    },
+    {
+      "vendor_id": "vendor_2",
+      "clause_id": "REQ-007",
+      "status": "COMPLIANT",
+      "confidence": 0.82,
+      "evidence": "Quarterly reports included",
+      "reasoning": "Meets requirement"
+    },
+    {
+      "vendor_id": "vendor_2",
+      "clause_id": "REQ-008",
+      "status": "COMPLIANT",
+      "confidence": 0.88,
+      "evidence": "85-day delivery",
+      "reasoning": "Within timeline"
+    },
+    {
+      "vendor_id": "vendor_2",
+      "clause_id": "REQ-009",
+      "status": "PARTIAL",
+      "confidence": 0.6,
+      "evidence": "70% staff cleared",
+      "reasoning": "Pending clearances"
+    },
+    {
+      "vendor_id": "vendor_2",
+      "clause_id": "REQ-010",
+      "status": "COMPLIANT",
+      "confidence": 0.86,
+      "evidence": "Scrum methodology",
+      "reasoning": "Agile approach"
+    },
+    {
+      "vendor_id": "vendor_3",
+      "clause_id": "REQ-001",
+      "status": "COMPLIANT",
+      "confidence": 0.9,
+      "evidence": "ISO 9001:2015 certified",
+      "reasoning": "Valid"
+    },
+    {
+      "vendor_id": "vendor_3",
+      "clause_id": "REQ-002",
+      "status": "NON_COMPLIANT",
+      "confidence": 0.88,
+      "evidence": "No bond mentioned",
+      "reasoning": "Missing requirement"
+    },
+    {
+      "vendor_id": "vendor_3",
+      "clause_id": "REQ-003",
+      "status": "NON_COMPLIANT",
+      "confidence": 0.95,
+      "evidence": "3 years experience",
+      "reasoning": "Below 5 year minimum"
+    },
+    {
+      "vendor_id": "vendor_3",
+      "clause_id": "REQ-004",
+      "status": "NON_COMPLIANT",
+      "confidence": 0.92,
+      "evidence": "SOC 2 not mentioned",
+      "reasoning": "Missing certification"
+    },
+    {
+      "vendor_id": "vendor_3",
+      "clause_id": "REQ-005",
+      "status": "PARTIAL",
+      "confidence": 0.55,
+      "evidence": "Business hours support only",
+      "reasoning": "No 24/7"
+    },
+    {
+      "vendor_id": "vendor_3",
+      "clause_id": "REQ-006",
+      "status": "COMPLIANT",
+      "confidence": 0.87,
+      "evidence": "Local hosting offered",
+      "reasoning": "Meets requirement"
+    },
+    {
+      "vendor_id": "vendor_3",
+      "clause_id": "REQ-007",
+      "status": "COMPLIANT",
+      "confidence": 0.8,
+      "evidence": "Reporting included",
+      "reasoning": "Acceptable"
+    },
+    {
+      "vendor_id": "vendor_3",
+      "clause_id": "REQ-008",
+      "status": "NON_COMPLIANT",
+      "confidence": 0.91,
+      "evidence": "120-day timeline proposed",
+      "reasoning": "Exceeds 90 days"
+    },
+    {
+      "vendor_id": "vendor_3",
+      "clause_id": "REQ-009",
+      "status": "NON_COMPLIANT",
+      "confidence": 0.89,
+      "evidence": "No clearances mentioned",
+      "reasoning": "Missing"
+    },
+    {
+      "vendor_id": "vendor_3",
+      "clause_id": "REQ-010",
+      "status": "COMPLIANT",
+      "confidence": 0.75,
+      "evidence": "Agile approach",
+      "reasoning": "Acceptable"
+    }
+  ],
+  "vendor_profiles": {
+    "vendor_1": {
+      "company_name": "TechCorp Solutions",
+      "experience_years": 12,
+      "certifications": [
+        "ISO 9001:2015",
+        "SOC 2 Type II",
+        "ISO 27001"
+      ],
+      "employees": 450
+    },
+    "vendor_2": {
+      "company_name": "GlobalSoft Inc.",
+      "experience_years": 8,
+      "certifications": [
+        "ISO 9001:2015",
+        "SOC 2 Type II"
+      ],
+      "employees": 280
+    },
+    "vendor_3": {
+      "company_name": "InnovateTech Ltd.",
+      "experience_years": 3,
+      "certifications": [
+        "ISO 9001:2015"
+      ],
+      "employees": 85
+    }
+  },
+  "vendor_scores": {
+    "vendor_1": {
+      "vendor_id": "vendor_1",
+      "vendor_name": "TechCorp Solutions",
+      "is_disqualified": false,
+      "requires_review": false,
+      "disqualification_reasons": [],
+      "mandatory_total": 8,
+      "mandatory_passed": 8,
+      "mandatory_compliance_rate": 1.0,
+      "conditional_total": 0,
+      "conditional_passed": 0,
+      "conditional_score": 0.5,
+      "optional_total": 0,
+      "optional_passed": 0,
+      "optional_score": 0.5,
+      "price_competitiveness": 0.5,
+      "overall_comparative_score": 0.5,
+      "risk_flag_count": 0,
+      "critical_risks": 0,
+      "high_risks": 0,
+      "risk_penalty": 0.0,
+      "final_adjusted_score": 0.5,
+      "score_breakdown": {
+        "conditional_weight": 0.5,
+        "optional_weight": 0.2,
+        "price_weight": 0.3,
+        "conditional_contribution": 0.25,
+        "optional_contribution": 0.1,
+        "price_contribution": 0.15
+      },
+      "is_officer_overridden": false,
+      "override_reason": null
+    },
+    "vendor_2": {
+      "vendor_id": "vendor_2",
+      "vendor_name": "GlobalSoft Inc.",
+      "is_disqualified": true,
+      "requires_review": false,
+      "disqualification_reasons": [
+        "REQ-002: PARTIAL - Performance bond of $2.5M required within 30 days...",
+        "REQ-006: NON_COMPLIANT - Data residency within country borders...",
+        "REQ-009: PARTIAL - Staff must have security clearance..."
+      ],
+      "mandatory_total": 8,
+      "mandatory_passed": 5,
+      "mandatory_compliance_rate": 0.62,
+      "conditional_total": 0,
+      "conditional_passed": 0,
+      "conditional_score": 0.5,
+      "optional_total": 0,
+      "optional_passed": 0,
+      "optional_score": 0.5,
+      "price_competitiveness": 0.5,
+      "overall_comparative_score": 0.5,
+      "risk_flag_count": 0,
+      "critical_risks": 0,
+      "high_risks": 0,
+      "risk_penalty": 0.0,
+      "final_adjusted_score": 0.5,
+      "score_breakdown": {
+        "conditional_weight": 0.5,
+        "optional_weight": 0.2,
+        "price_weight": 0.3,
+        "conditional_contribution": 0.25,
+        "optional_contribution": 0.1,
+        "price_contribution": 0.15
+      },
+      "is_officer_overridden": false,
+      "override_reason": null
+    },
+    "vendor_3": {
+      "vendor_id": "vendor_3",
+      "vendor_name": "InnovateTech Ltd.",
+      "is_disqualified": true,
+      "requires_review": false,
+      "disqualification_reasons": [
+        "REQ-002: NON_COMPLIANT - Performance bond of $2.5M required within 30 days...",
+        "REQ-003: NON_COMPLIANT - Minimum 5 years experience in government IT projects...",
+        "REQ-004: NON_COMPLIANT - SOC 2 Type II compliance required...",
+        "REQ-005: PARTIAL - 24/7 support SLA with 2-hour response time...",
+        "REQ-008: NON_COMPLIANT - Delivery within 90 calendar days...",
+        "REQ-009: NON_COMPLIANT - Staff must have security clearance..."
+      ],
+      "mandatory_total": 8,
+      "mandatory_passed": 2,
+      "mandatory_compliance_rate": 0.25,
+      "conditional_total": 0,
+      "conditional_passed": 0,
+      "conditional_score": 0.5,
+      "optional_total": 0,
+      "optional_passed": 0,
+      "optional_score": 0.5,
+      "price_competitiveness": 0.5,
+      "overall_comparative_score": 0.5,
+      "risk_flag_count": 0,
+      "critical_risks": 0,
+      "high_risks": 0,
+      "risk_penalty": 0.0,
+      "final_adjusted_score": 0.5,
+      "score_breakdown": {
+        "conditional_weight": 0.5,
+        "optional_weight": 0.2,
+        "price_weight": 0.3,
+        "conditional_contribution": 0.25,
+        "optional_contribution": 0.1,
+        "price_contribution": 0.15
+      },
+      "is_officer_overridden": false,
+      "override_reason": null
+    }
+  },
+  "risk_flags": [],
+  "report_markdown": "# Sample vendor evaluation report\n\n## Summary\nThree fictional vendors were evaluated against ten sample government IT requirements.\n\n## Note\nThis is illustrative sample data for the public portfolio demo."
+}

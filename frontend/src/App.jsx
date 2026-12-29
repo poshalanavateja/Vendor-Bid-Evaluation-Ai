@@ -15,6 +15,7 @@ const pages = [
     ['matrix', 'Comparison', Columns3],
     ['report', 'Report', FileDown],
 ];
+const portfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === 'true';
 
 function App() {
     const match = useMatch('/rfp/:rfpId/:page');
@@ -196,9 +197,9 @@ function App() {
                         <div className="home-heading"><div><small>YOUR WORKSPACE</small><h1>Projects</h1><p>Open a project to review bids or start a new evaluation.</p></div><FolderOpen size={52} /></div>
                         <div className="project-list-heading">
                             <h2>Your projects</h2>
-                            <button type="button" className="project-add" aria-haspopup="dialog" onClick={() => { setProjectError(''); setCreatingProject(true); }}>
+                            {!portfolioDemo && <button type="button" className="project-add" aria-haspopup="dialog" onClick={() => { setProjectError(''); setCreatingProject(true); }}>
                                 <span className="create-project-icon"><FolderPlus size={20} strokeWidth={1.9} /></span>Create project
-                            </button>
+                            </button>}
                         </div>
                         <dialog ref={projectDialog} className="project-dialog" aria-labelledby="create-project-title"
                             onCancel={event => { event.preventDefault(); if (!savingProject) setCreatingProject(false); }}>

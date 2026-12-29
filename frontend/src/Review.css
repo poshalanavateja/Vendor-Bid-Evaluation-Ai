@@ -49,6 +49,8 @@
 [data-state=done] .bid-diagram-node,[data-state=active] .bid-diagram-node { background:var(--blue); color:#17130e }
 [data-state=active] .bid-diagram-node { animation:pulse 1.3s infinite }
 .bid-documents { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px }
+.bid-documents[hidden] { display:none }
+.bid-documents[hidden] { display:none }
 .bid-picker,.ranking,.report-sheet,.grid-scroll,.empty {
   border:1px solid var(--edge); border-radius:22px; background:#1a1a19; box-shadow:0 12px 30px -19px #00000055;
 }
@@ -68,6 +70,7 @@
 .bid-file-list { margin-top:12px; max-height:160px; overflow:auto }
 .bid-file-list li { display:flex; justify-content:space-between; padding:8px; gap:6px }
 .bid-actions { margin-top:26px }
+.portfolio-demo-note { max-width:700px; margin:28px auto!important; padding:16px 20px; border:1px solid var(--edge); border-radius:14px; text-align:center; background:#211e18 }
 .bid-actions div { gap:24px }
 .primary,.studio .link { justify-content:center; font-weight:650; color:var(--blue) }
 .primary { background:var(--blue); color:#17130e; padding:13px 21px; border-radius:12px; box-shadow:0 5px 12px #00000033 }
