@@ -17,7 +17,7 @@ services:
       - key: AI_MIN_REQUEST_INTERVAL
         value: "6.2"
       - key: FRONTEND_ORIGIN
-        value: https://poshalanavateja-bidpilot-app.onrender.com
+        sync: false
       - key: DATABASE_URL
         sync: false
       - key: GROQ_API_KEY
@@ -34,4 +34,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_BASE
-        value: https://poshalanavateja-bidpilot-api.onrender.com
+        sync: false
