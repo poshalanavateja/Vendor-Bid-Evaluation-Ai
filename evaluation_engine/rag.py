@@ -44,6 +44,11 @@ class LocalRAGIndex:
     def build_embeddings(self):
         if not self.chunks or all(vector is not None for vector in self.embeddings):
             return
+        if os.getenv("AI_PROVIDER", "ollama").lower() != "ollama":
+            # Hosted chat models do not provide the local Ollama embedding API.
+            # Lexical retrieval still keeps each bid's evidence isolated.
+            self.embedding_error = "Using lexical retrieval with hosted inference"
+            return
         try:
             from langchain_ollama import OllamaEmbeddings
             embedder = OllamaEmbeddings(model=self.embedding_model, client_kwargs={"timeout": 15})

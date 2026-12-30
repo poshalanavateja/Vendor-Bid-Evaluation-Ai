@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: poshalanavateja-bidpilot-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: AI_PROVIDER
+        value: groq
+      - key: AI_MODEL
+        value: openai/gpt-oss-20b
+      - key: AI_MIN_REQUEST_INTERVAL
+        value: "6.2"
+      - key: FRONTEND_ORIGIN
+        value: https://poshalanavateja-bidpilot-app.onrender.com
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+
+  - type: web
+    name: poshalanavateja-bidpilot-app
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE
+        value: https://poshalanavateja-bidpilot-api.onrender.com

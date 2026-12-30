@@ -16,7 +16,7 @@ The agent merges functionality of:
 import os
 import json
 from datetime import datetime
-from langchain_ollama import ChatOllama
+from agents.model import make_llm
 from langchain_core.messages import SystemMessage, HumanMessage
 from dotenv import load_dotenv
 
@@ -25,14 +25,7 @@ from evaluation_engine.config import get_vendor_intelligence_prompt
 
 load_dotenv()
 
-llm = ChatOllama(
-    model=os.getenv("OLLAMA_MODEL", "qwen2.5:3b"),
-    temperature=0,
-    format="json",
-    num_ctx=4096,
-    num_predict=550,
-    client_kwargs={"timeout": 120},
-)
+llm = make_llm(temperature=0, json_mode=True, num_predict=550, timeout=120)
 
 # Load prompts from centralized config
 VENDOR_EXTRACTION_PROMPT = get_vendor_intelligence_prompt('extraction_prompt')

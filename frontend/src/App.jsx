@@ -29,6 +29,7 @@ function App() {
     const [selected, setSelected] = useState(() => localStorage.getItem('lastReview'));
     const [recent, setRecent] = useState([]);
     const [projects, setProjects] = useState([]);
+    const [loadingProjects, setLoadingProjects] = useState(true);
     const [projectId, setProjectId] = useState(() => projectMatch?.params.projectId || localStorage.getItem('selectedProject'));
     const [projectName, setProjectName] = useState('');
     const [creatingProject, setCreatingProject] = useState(false);
@@ -63,7 +64,18 @@ function App() {
     }, [pathname, revision, selected]);
 
     useEffect(() => {
-        getProjects().then(setProjects).catch(() => setProjectError('Could not load projects. Check the backend.'));
+        let active = true;
+        setLoadingProjects(true);
+        getProjects().then(items => {
+            if (!active) return;
+            setProjects(items);
+            setProjectError('');
+        }).catch(() => {
+            if (active) setProjectError('Could not load projects. Check the backend.');
+        }).finally(() => {
+            if (active) setLoadingProjects(false);
+        });
+        return () => { active = false; };
     }, [revision]);
 
     function chooseProject(value) {
@@ -217,6 +229,7 @@ function App() {
                         </form>
                         </dialog>
                         <div className="project-grid">
+                            {loadingProjects && <p role="status">Opening workspace… The free server may need a minute to start.</p>}
                             {projects.map(item => {
                                 const count = recent.filter(review => review.project_id === item.id).length;
                                 return <button key={item.id} onClick={() => chooseProject(item.id)}>

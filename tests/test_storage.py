@@ -35,7 +35,8 @@ class PersistenceTests(unittest.IsolatedAsyncioTestCase):
         ):
             tasks = BackgroundTasks()
             doc = UploadFile(io.BytesIO(b"License required"), filename="rfp.txt")
-            key = (await main.upload_rfp(tasks, doc))["rfp_id"]
+            project = self.store.create_project("Test project")
+            key = (await main.upload_rfp(tasks, doc, project["id"]))["rfp_id"]
             await tasks()
             main.rfp_sessions, _ = ReviewStore(self.path).restore()
             tasks = BackgroundTasks()

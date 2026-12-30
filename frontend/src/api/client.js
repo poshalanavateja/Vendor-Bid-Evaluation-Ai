@@ -3,6 +3,22 @@ import sample from '../data/demoReview.json';
 const portfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === 'true';
 const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000';
 
+async function fetchAfterWake(url) {
+    let lastError;
+    for (let attempt = 0; attempt < 9; attempt++) {
+        try {
+            const response = await fetch(url);
+            if (response.ok && response.headers.get('content-type')?.includes('application/json')) return response;
+            if (!response.ok && response.status < 500) return response;
+            lastError = new Error(`Backend is starting (${response.status})`);
+        } catch (error) {
+            lastError = error;
+        }
+        if (attempt < 8) await new Promise(resolve => setTimeout(resolve, Math.min(1000 * 2 ** attempt, 10000)));
+    }
+    throw lastError;
+}
+
 export async function checkHealth() {
     if (portfolioDemo) return { status: 'sample', ai_provider: 'sample data' };
     const res = await fetch(`${API_BASE}/api/health`);
@@ -17,13 +33,14 @@ export async function getRecentRfps() {
         clauses_count: sample.clauses.length, evaluation_count: sample.evaluations.length,
         has_report: true, created_at: '2026-01-01T00:00:00Z'
     }];
-    const res = await fetch(`${API_BASE}/api/rfps`);
+    const res = await fetchAfterWake(`${API_BASE}/api/rfps`);
+    if (!res.ok) throw new Error('Could not load saved reviews');
     return res.json();
 }
 
 export async function getProjects() {
     if (portfolioDemo) return [{ id: sample.project_id, name: 'Sample evaluation' }];
-    const res = await fetch(`${API_BASE}/api/projects`);
+    const res = await fetchAfterWake(`${API_BASE}/api/projects`);
     if (!res.ok) throw new Error('Could not load projects');
     return res.json();
 }

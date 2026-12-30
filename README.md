@@ -1,6 +1,6 @@
 # Vendor Bid Evaluation AI
 
-## Portfolio demo
+## Portfolio demo and full deployment
 
 The GitHub Pages site is a free, static portfolio preview. It contains fictional
 sample requirements, three fictional vendor bids, their clause assessments, and
@@ -8,7 +8,11 @@ a sample report. It does not upload or evaluate new documents. The local app
 continues to run the full Python API and Ollama workflow. The workflow in
 `.github/workflows/pages.yml` builds the static preview on pushes to `main`.
 
-An intelligent multi-agent AI system designed to evaluate vendor proposals (RFP responses) automatically. This project leverages the power of LangGraph and Gemini 2.0 Flash to provide a structured, intelligent, and real-time clause-by-clause evaluation of complex vendor bids.
+For a hosted app that accepts files and runs evaluations, see
+[Full app deployment](docs/deployment.md). It uses Render for the frontend and
+API, Neon Postgres for saved work, and a hosted open model through Groq.
+
+An intelligent multi-agent AI system designed to evaluate vendor proposals (RFP responses) automatically. This project uses LangGraph with local Ollama or a hosted open model to provide clause-by-clause evaluation of complex vendor bids.
 
 ## Project Overview
 
@@ -38,7 +42,7 @@ For a detailed walkthrough, see [Agent Workflow](docs/agent_workflow.md).
 
 ## Tech Stack
 - **Backend**: Python 3.10+, FastAPI, PyMuPDF
-- **AI Framework**: LangChain, LangGraph, Google Gemini 2.0 Flash
+- **AI Framework**: LangChain, LangGraph, Ollama locally or a Groq-hosted open model
 - **Frontend**: React.js, Vite, Tailwind CSS
 - **Communication**: REST APIs, Server-Sent Events (SSE)
 
@@ -67,9 +71,11 @@ vendor-bid-evaluation-ai/
    ```
 
 2. **Set up Environment Variables**
-   Create a `.env` file in the root directory and add your Gemini AI API key:
+   Local development uses Ollama by default. A hosted deployment uses the
+   Render secret settings described in [Full app deployment](docs/deployment.md).
+   A local `.env` can select the Ollama model:
    ```env
-   GOOGLE_API_KEY=your_gemini_api_key_here
+   OLLAMA_MODEL=qwen2.5:3b
    ```
 
 3. **Install Backend Dependencies** (Requires Python 3.10+)

@@ -34,6 +34,7 @@ app = FastAPI(
 )
 
 # CORS middleware for React frontend
+frontend_origins = [origin.strip() for origin in os.getenv("FRONTEND_ORIGIN", "").split(",") if origin.strip()]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -41,14 +42,33 @@ app.add_middleware(
         "http://localhost:3000",
         "http://127.0.0.1:5173",
         "http://127.0.0.1:5174",
-    ],
+    ] + frontend_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-store = ReviewStore()
+if os.getenv("DATABASE_URL"):
+    if __package__:
+        from .postgres_storage import PostgresReviewStore
+    else:
+        from postgres_storage import PostgresReviewStore
+    store = PostgresReviewStore(os.environ["DATABASE_URL"])
+else:
+    store = ReviewStore()
 rfp_sessions, evaluation_jobs = store.restore()
+
+MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(10 * 1024 * 1024)))
+
+
+async def read_document(file: UploadFile) -> bytes:
+    filename = file.filename or ""
+    if not filename.lower().endswith((".pdf", ".txt")):
+        raise HTTPException(status_code=422, detail="Upload a PDF or TXT document.")
+    content = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="Each document must be 10 MB or smaller.")
+    return content
 
 
 # ============================================================================
@@ -92,14 +112,14 @@ async def root():
 @app.get("/api/health")
 async def health_check():
     """API health check."""
-    ollama_model = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
+    ai_provider = os.getenv("AI_PROVIDER", "ollama").lower()
     return {
         "status": "healthy",
-        "ai_provider": "ollama",
-        "ollama_model": ollama_model,
+        "ai_provider": ai_provider,
+        "model": os.getenv("AI_MODEL", "openai/gpt-oss-20b") if ai_provider == "groq" else os.getenv("OLLAMA_MODEL", "qwen2.5:3b"),
         "rag": {
             "enabled": True,
-            "embedding_model": os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
+            "embedding_model": os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text") if ai_provider == "ollama" else "lexical"
         },
         "timestamp": datetime.now().isoformat()
     }
@@ -287,8 +307,8 @@ async def upload_rfp(
     
     try:
         # Extract RFP content
-        rfp_bytes = await rfp_file.read()
-        if rfp_file.filename.endswith('.pdf'):
+        rfp_bytes = await read_document(rfp_file)
+        if rfp_file.filename.lower().endswith('.pdf'):
             rfp_content = await asyncio.to_thread(extract_text_from_pdf, rfp_bytes)
         else:
             rfp_content = rfp_bytes.decode('utf-8')
@@ -491,12 +511,14 @@ async def upload_vendors(
     
     from evaluation_engine.pdf_parser import extract_text_from_pdf
     
+    if len(vendor_files) > 10:
+        raise HTTPException(status_code=413, detail="Upload at most 10 vendor bids at once.")
     bids = []
     originals = []
     for vf in vendor_files:
-        content_bytes = await vf.read()
+        content_bytes = await read_document(vf)
         
-        if vf.filename.endswith('.pdf'):
+        if vf.filename.lower().endswith('.pdf'):
             content = await asyncio.to_thread(extract_text_from_pdf, content_bytes)
         else:
             content = content_bytes.decode('utf-8')
@@ -873,8 +895,8 @@ async def start_evaluation(
     
     try:
         # Extract RFP content
-        rfp_bytes = await rfp_file.read()
-        if rfp_file.filename.endswith('.pdf'):
+        rfp_bytes = await read_document(rfp_file)
+        if rfp_file.filename.lower().endswith('.pdf'):
             rfp_content = extract_text_from_pdf(rfp_bytes)
         else:
             rfp_content = rfp_bytes.decode('utf-8')
@@ -885,9 +907,9 @@ async def start_evaluation(
         
         for i, vf in enumerate(vendor_files):
             vendor_id = f"vendor_{i+1}"
-            content_bytes = await vf.read()
+            content_bytes = await read_document(vf)
             
-            if vf.filename.endswith('.pdf'):
+            if vf.filename.lower().endswith('.pdf'):
                 content = extract_text_from_pdf(content_bytes)
             else:
                 content = content_bytes.decode('utf-8')

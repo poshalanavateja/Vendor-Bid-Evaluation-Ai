@@ -11,7 +11,7 @@ This agent compiles the final audit-ready report with:
 
 import os
 from datetime import datetime
-from langchain_ollama import ChatOllama
+from agents.model import make_llm
 from langchain_core.messages import SystemMessage, HumanMessage
 from dotenv import load_dotenv
 
@@ -20,10 +20,7 @@ from evaluation_engine.config import get_report_generator_prompt
 
 load_dotenv()
 
-llm = ChatOllama(
-    model=os.getenv("OLLAMA_MODEL", "qwen2.5:3b"),
-    temperature=0.3
-)
+llm = make_llm(temperature=0.3, num_predict=2200)
 
 # Load prompts from centralized config
 REPORT_GENERATION_PROMPT = get_report_generator_prompt('generation_prompt')

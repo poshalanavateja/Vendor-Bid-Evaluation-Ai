@@ -14,7 +14,7 @@ This is NOT a fixed workflow - the LLM decides the execution path.
 
 import os
 from datetime import datetime
-from langchain_ollama import ChatOllama
+from agents.model import make_llm
 from langchain_core.messages import SystemMessage, HumanMessage
 from dotenv import load_dotenv
 
@@ -24,10 +24,7 @@ from evaluation_engine.config import get_orchestrator_prompt
 load_dotenv()
 
 # Initialize LLM
-llm = ChatOllama(
-    model=os.getenv("OLLAMA_MODEL", "qwen2.5:3b"),
-    temperature=0.1  # Low temperature for consistent decision-making
-)
+llm = make_llm(temperature=0.1)
 
 # Load prompts from centralized config
 ORCHESTRATOR_SYSTEM_PROMPT = get_orchestrator_prompt('system_prompt')

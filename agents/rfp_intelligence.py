@@ -21,7 +21,7 @@ import json
 import re
 from datetime import datetime
 from typing import Literal, TypedDict
-from langchain_ollama import ChatOllama
+from agents.model import make_llm
 from langchain_core.messages import SystemMessage, HumanMessage
 from dotenv import load_dotenv
 
@@ -31,14 +31,7 @@ from evaluation_engine.pdf_parser import PageData
 
 load_dotenv()
 
-llm = ChatOllama(
-    model=os.getenv("OLLAMA_MODEL", "qwen2.5:3b"),
-    temperature=0,
-    format="json",
-    num_ctx=4096,
-    num_predict=1050,
-    client_kwargs={"timeout": 150},
-)
+llm = make_llm(temperature=0, json_mode=True, num_predict=1050, timeout=150)
 
 # Load prompts from centralized config
 TOC_EXTRACTION_PROMPT = get_rfp_intelligence_prompt('toc_extraction_prompt')
