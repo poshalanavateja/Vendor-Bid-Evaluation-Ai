@@ -219,14 +219,14 @@ export function RfpUploadPage({ initialId, projectId, onComplete, onReset }) {
                         ))}
                     </ol>
                 </section>
-                {portfolioDemo && <p className="portfolio-demo-note">Portfolio preview with fictional sample data. Open the saved review to explore rankings, evidence and the report.</p>}
-                <div className="bid-documents" hidden={portfolioDemo}>
+                {portfolioDemo && <p className="portfolio-demo-note">Choose a government document and vendor bids to see the upload flow. Files stay in your browser in this preview; evaluation needs a hosted backend. Explore the sample results below.</p>}
+                <div className="bid-documents">
                     <DocumentPicker id="government-document" title="Government requirements" hint="Single file"
-                        files={government} disabled={busy || rulesReady} onChange={setGovernment} onError={setError}
-                        summary={rulesReady ? `${session.clauses?.length || 0} requirements extracted` : ''} />
+                        files={government} disabled={!portfolioDemo && (busy || rulesReady)} onChange={setGovernment} onError={setError}
+                        summary={!portfolioDemo && rulesReady ? `${session.clauses?.length || 0} requirements extracted` : ''} />
                     <DocumentPicker id="vendor-documents" title="Vendor bids" hint="Multiple files" multiple
-                        files={bids} disabled={busy || hasResults} onChange={setBids} onError={setError}
-                        summary={hasResults && !bids.length ? `${scoreCount} bids scored` : ''} />
+                        files={bids} disabled={!portfolioDemo && (busy || hasResults)} onChange={setBids} onError={setError}
+                        summary={!portfolioDemo && hasResults && !bids.length ? `${scoreCount} bids scored` : ''} />
                 </div>
                 {error && <p className="bid-error" role="alert">{error}</p>}
                 {portfolioDemo ? <div className="bid-actions"><p>Sample RFP · 3 vendors · 10 requirements</p><Link className="primary" to="/rfp/demo_portfolio/scores">Explore sample results <ArrowRight size={16} /></Link></div> : <div className="bid-actions">
