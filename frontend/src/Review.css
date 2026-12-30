@@ -190,3 +190,24 @@
 .studio input::placeholder { color:#918d84 }
 .project-toolbar { justify-content:flex-end }
 [data-state=active] .bid-diagram-node { box-shadow:0 0 0 5px #e9ad5717 }
+
+/* Keep the desktop workspace fixed; long results and file names scroll inside their panes. */
+@media (min-width:781px) {
+  .studio { height:100dvh; min-height:0; padding-bottom:0; display:flex; flex-direction:column; overflow:hidden }
+  .mast { flex:none }
+  .studio > main.frame { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden }
+  .studio > main.frame > .context-line { flex:none; padding:12px 0 }
+  .studio > main.frame > div[hidden] { display:none }
+  .studio > main.frame > .home-pane,
+  .studio > main.frame > .view { flex:1; min-height:0; overflow-y:auto }
+  .studio > main.frame > .workspace-pane { flex:1; min-height:0; overflow:hidden }
+  .bid-workspace { height:100%; min-height:0; display:flex; flex-direction:column; overflow:hidden }
+  .bid-hero { flex:none; margin:0 0 12px }
+  .bid-documents { flex:1; min-height:0 }
+  .bid-picker { min-height:0; display:flex; flex-direction:column; justify-content:center; padding:12px 5%; overflow-y:auto }
+  .bid-picker-heading { display:flex; align-items:center; justify-content:center; gap:20px }
+  .paper { height:clamp(55px,9vh,100px); flex:none; margin:4px 0 }
+  .bid-drop,.bid-uploaded { flex:none; min-height:52px; margin-top:14px!important }
+  .bid-file-list { min-height:0; max-height:90px; overflow-y:auto }
+  .bid-actions { flex:none; margin-top:12px; padding-bottom:12px }
+}

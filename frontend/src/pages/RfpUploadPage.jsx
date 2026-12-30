@@ -68,7 +68,7 @@ const steps = [
 ];
 
 export function RfpUploadPage({ initialId, projectId, onComplete, onReset }) {
-    const portfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === 'true';
+    const portfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === 'true' && window.location.hostname.endsWith('github.io');
     const navigate = useNavigate();
     const [id, setId] = useState(initialId);
     const [government, setGovernment] = useState([]);

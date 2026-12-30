@@ -15,7 +15,7 @@ const pages = [
     ['matrix', 'Comparison', Columns3],
     ['report', 'Report', FileDown],
 ];
-const portfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === 'true';
+const portfolioDemo = import.meta.env.VITE_PORTFOLIO_DEMO === 'true' && window.location.hostname.endsWith('github.io');
 
 function App() {
     const match = useMatch('/rfp/:rfpId/:page');
@@ -204,12 +204,14 @@ function App() {
                         </select>
                     </label>}
                 </div>
-                <div hidden={!documents}>
+                <div className={home ? 'home-pane' : 'workspace-pane'} hidden={!documents}>
                     {home ? <section className="project-home">
                         <div className="home-heading"><div><small>YOUR WORKSPACE</small><h1>Projects</h1><p>Open a project to review bids or start a new evaluation.</p></div><FolderOpen size={52} /></div>
                         <div className="project-list-heading">
                             <h2>Your projects</h2>
-                            {!portfolioDemo && <button type="button" className="project-add" aria-haspopup="dialog" onClick={() => { setProjectError(''); setCreatingProject(true); }}>
+                            {portfolioDemo ? <a className="project-add" href="https://poshalanavateja-bidpilot-app-cr0k.onrender.com/projects">
+                                <span className="create-project-icon"><FolderPlus size={20} strokeWidth={1.9} /></span>Create project
+                            </a> : <button type="button" className="project-add" aria-haspopup="dialog" onClick={() => { setProjectError(''); setCreatingProject(true); }}>
                                 <span className="create-project-icon"><FolderPlus size={20} strokeWidth={1.9} /></span>Create project
                             </button>}
                         </div>
